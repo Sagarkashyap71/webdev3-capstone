@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere — Web Development 3 Capstone</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Classic Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Top Demo Bar / Quick Role Switcher (Classic Solid Bar) -->
+  <div class="bg-slate-800 text-slate-200 px-4 py-2 text-xs flex flex-wrap items-center justify-between border-b border-slate-700">
+    <div class="flex items-center space-x-2">
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-900 text-blue-200 border border-blue-700">
+        <i class="fa-solid fa-graduation-cap mr-1.5"></i> Web Dev 3 Capstone
+      </span>
+      <span class="hidden sm:inline text-slate-400">Quick Persona Switcher:</span>
+    </div>
+    <div class="flex items-center space-x-2 flex-wrap gap-y-1">
+      <button onclick="quickLogin('vkg@shopsphere.com', 'vkgpassword123')" class="px-2.5 py-1 rounded bg-purple-900 hover:bg-purple-800 text-purple-100 font-medium border border-purple-700 transition">
+        <i class="fa-solid fa-crown text-amber-300 mr-1"></i> Owner (vkg)
+      </button>
+      <button onclick="quickLogin('admin@shopsphere.com', 'adminpassword123')" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 font-medium border border-slate-600 transition">
+        <i class="fa-solid fa-user-shield text-amber-400 mr-1"></i> Admin
+      </button>
+      <button onclick="quickLogin('vendor.tech@shopsphere.com', 'vendorpassword123')" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 font-medium border border-slate-600 transition">
+        <i class="fa-solid fa-store text-sky-400 mr-1"></i> Tech Vendor
+      </button>
+      <button onclick="quickLogin('vendor.vogue@shopsphere.com', 'vendorpassword123')" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 font-medium border border-slate-600 transition">
+        <i class="fa-solid fa-shirt text-purple-300 mr-1"></i> Vogue Vendor
+      </button>
+      <button onclick="quickLogin('customer@shopsphere.com', 'customerpassword123')" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 font-medium border border-slate-600 transition">
+        <i class="fa-solid fa-user text-emerald-400 mr-1"></i> Customer
+      </button>
+      <button onclick="logout()" class="px-2.5 py-1 rounded bg-red-900/80 hover:bg-red-800 text-red-100 font-medium border border-red-700 transition">
+        <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Guest / Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Primary Header & Navbar (Classic Solid Navbar) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo (Classic Solid Style) -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('marketplace')">
+          <div class="w-9 h-9 rounded bg-blue-700 flex items-center justify-center text-white font-bold shadow-sm">
+            <i class="fa-solid fa-shop text-base"></i>
+          </div>
+          <div>
+            <span class="text-xl font-bold text-gray-900 tracking-tight">ShopSphere</span>
+            <span class="hidden md:inline-block text-[11px] font-semibold text-gray-500 ml-2 px-1.5 py-0.5 rounded bg-gray-100 border border-gray-200">MVC Architecture</span>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs (Classic Tab Design) -->
+        <nav class="hidden md:flex items-center space-x-1" id="navTabs">
+          <button onclick="switchTab('marketplace')" class="nav-btn active px-3.5 py-2 rounded text-sm font-medium transition" data-tab="marketplace">
+            <i class="fa-solid fa-boxes-stacked mr-1.5 text-gray-500"></i> Marketplace
+          </button>
+          <button onclick="switchTab('my-orders')" class="nav-btn px-3.5 py-2 rounded text-sm font-medium transition" data-tab="my-orders" id="myOrdersTabBtn">
+            <i class="fa-solid fa-receipt mr-1.5 text-gray-500"></i> My Orders
+          </button>
+          <button onclick="switchTab('vendor-portal')" class="nav-btn px-3.5 py-2 rounded text-sm font-medium transition hidden" data-tab="vendor-portal" id="vendorTabBtn">
+            <i class="fa-solid fa-store mr-1.5 text-blue-600"></i> Vendor Portal
+          </button>
+          <button onclick="switchTab('admin-panel')" class="nav-btn px-3.5 py-2 rounded text-sm font-medium transition hidden" data-tab="admin-panel" id="adminTabBtn">
+            <i class="fa-solid fa-user-shield mr-1.5 text-amber-600"></i> Admin Panel
+          </button>
+          <button onclick="switchTab('owner-panel')" class="nav-btn px-3.5 py-2 rounded text-sm font-medium transition hidden" data-tab="owner-panel" id="ownerTabBtn">
+            <i class="fa-solid fa-crown mr-1.5 text-purple-600"></i> Owner Panel
+          </button>
+          <button onclick="switchTab('api-explorer')" class="nav-btn px-3.5 py-2 rounded text-sm font-medium transition text-blue-700 hover:bg-blue-50" data-tab="api-explorer">
+            <i class="fa-solid fa-terminal mr-1.5"></i> API Explorer
+          </button>
+        </nav>
+
+        <!-- Right User Actions -->
+        <div class="flex items-center space-x-3">
+          <!-- Cart Button -->
+          <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded bg-gray-100 hover:bg-gray-200 transition text-gray-700 border border-gray-200">
+            <i class="fa-solid fa-cart-shopping text-sm"></i>
+            <span id="cartCountBadge" class="absolute -top-1 -right-1 bg-blue-600 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <!-- User Profile / Auth Button -->
+          <div id="authActions" class="flex items-center space-x-2">
+            <!-- Dynamic Injection based on login status -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- VIEW 1: MARKETPLACE CATALOG (CUSTOMER/PUBLIC) -->
+    <section id="view-marketplace" class="tab-view block space-y-6">
+      
+      <!-- Classic Realistic Hero Banner (Solid Colors, Zero Gradients) -->
+      <div class="bg-slate-800 text-white rounded-lg p-6 md:p-8 border border-slate-700 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="max-w-2xl space-y-2">
+          <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-slate-700 text-slate-200 text-xs font-medium border border-slate-600">
+            <i class="fa-solid fa-server mr-1 text-blue-400"></i> Web Development 3 — Full-Stack Capstone
+          </div>
+          <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white">
+            Multi-Vendor E-Commerce & Inventory Management System
+          </h1>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Built using the Model-View-Controller (MVC) architecture with Node.js, Express.js, MongoDB (Mongoose), and Role-Based Access Control (RBAC). Features vendor product management, customer checkout, atomic inventory decrements, and real-time Socket.IO alerts.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 w-full md:w-auto">
+          <button onclick="document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' })" class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm transition">
+            <i class="fa-solid fa-arrow-down mr-1.5"></i> Browse Catalog
+          </button>
+          <button onclick="switchTab('api-explorer')" class="px-4 py-2 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium text-xs border border-slate-600 transition">
+            <i class="fa-solid fa-terminal mr-1.5 text-blue-400"></i> API Explorer
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar (Classic Solid Style) -->
+      <div id="catalogSection" class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Search products by title, specs..."
+            class="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:bg-white transition"
+          />
+        </div>
+
+        <!-- Category Pills (Classic Clean Buttons) -->
+        <div class="flex items-center space-x-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0" id="categoryFilterContainer">
+          <button onclick="filterCategory('')" class="category-pill active px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap bg-blue-600 text-white border border-blue-600">
+            All Products
+          </button>
+          <!-- Categories loaded dynamically -->
+        </div>
+
+        <!-- Sort Select -->
+        <div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+          <span class="text-xs text-gray-600 font-medium">Sort By:</span>
+          <select id="sortSelect" onchange="handleSortChange(this.value)" class="text-xs bg-gray-50 border border-gray-300 rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-600">
+            <option value="-createdAt">Newest Arrivals</option>
+            <option value="price">Price: Low to High</option>
+            <option value="-price">Price: High to Low</option>
+            <option value="-rating">Top Customer Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold text-gray-900 flex items-center">
+            <span>Product Catalog</span>
+            <span id="productTotalCount" class="ml-2 text-xs font-semibold text-gray-600 bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">Loading...</span>
+          </h2>
+        </div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Products injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CUSTOMER MY ORDERS -->
+    <section id="view-my-orders" class="tab-view hidden space-y-5">
+      <div class="flex items-center justify-between bg-white p-4 rounded-lg border border-gray-200">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900">My Orders & Order History</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Track your past purchases, shipment statuses, and delivery receipts</p>
+        </div>
+        <button onclick="loadMyOrders()" class="px-3 py-1.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium border border-gray-300 transition">
+          <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Orders
+        </button>
+      </div>
+      <div id="myOrdersList" class="space-y-4">
+        <!-- Orders injected dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: VENDOR PORTAL -->
+    <section id="view-vendor-portal" class="tab-view hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-gray-200">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 flex items-center">
+            <i class="fa-solid fa-store text-blue-700 mr-2"></i> Vendor Dashboard
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5" id="vendorStoreSubtitle">Manage your catalog, stock availability, and incoming orders</p>
+        </div>
+        <button onclick="openProductModal()" class="px-3.5 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm transition flex items-center justify-center">
+          <i class="fa-solid fa-plus mr-1.5"></i> Add New Product
+        </button>
+      </div>
+
+      <!-- Vendor KPI Cards (Classic Solid Style) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="vendorKpiGrid">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Catalog Products</div>
+          <div class="text-2xl font-bold text-gray-900 mt-1" id="vendorKpiProducts">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Low Stock Alerts (≤ 5)</div>
+          <div class="text-2xl font-bold text-amber-700 mt-1" id="vendorKpiLowStock">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Vendor Orders</div>
+          <div class="text-2xl font-bold text-gray-900 mt-1" id="vendorKpiOrders">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Gross Earnings</div>
+          <div class="text-2xl font-bold text-green-700 mt-1" id="vendorKpiEarnings">₹0</div>
+        </div>
+      </div>
+
+      <!-- Vendor Catalog Table (Classic Bordered Table) -->
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="font-bold text-xs uppercase text-gray-700">Product Inventory Catalog</h3>
+          <span class="text-xs text-gray-500 font-mono" id="vendorProductCount">0 products</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-gray-600">
+            <thead class="bg-gray-100 text-gray-700 uppercase font-semibold border-b border-gray-200">
+              <tr>
+                <th class="px-4 py-2.5">Product Title</th>
+                <th class="px-4 py-2.5">Category</th>
+                <th class="px-4 py-2.5">Price</th>
+                <th class="px-4 py-2.5">Stock</th>
+                <th class="px-4 py-2.5">Status</th>
+                <th class="px-4 py-2.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vendorProductsTableBody" class="divide-y divide-gray-200">
+              <!-- Injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Vendor Orders Table (Classic Bordered Table) -->
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="font-bold text-xs uppercase text-gray-700">Orders Containing Your Products</h3>
+          <span class="text-xs text-gray-500 font-mono" id="vendorOrderCount">0 orders</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-gray-600">
+            <thead class="bg-gray-100 text-gray-700 uppercase font-semibold border-b border-gray-200">
+              <tr>
+                <th class="px-4 py-2.5">Order ID</th>
+                <th class="px-4 py-2.5">Customer</th>
+                <th class="px-4 py-2.5">Items</th>
+                <th class="px-4 py-2.5">Vendor Subtotal</th>
+                <th class="px-4 py-2.5">Current Status</th>
+                <th class="px-4 py-2.5 text-right">Fulfillment Action</th>
+              </tr>
+            </thead>
+            <tbody id="vendorOrdersTableBody" class="divide-y divide-gray-200">
+              <!-- Injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN PANEL -->
+    <section id="view-admin-panel" class="tab-view hidden space-y-5">
+      <div class="flex items-center justify-between bg-white p-4 rounded-lg border border-gray-200">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 flex items-center">
+            <i class="fa-solid fa-user-shield text-amber-600 mr-2"></i> System Administrator Console
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5">Platform governance, user authorization, category taxonomy, and system analytics</p>
+        </div>
+        <button onclick="loadAdminData()" class="px-3 py-1.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium border border-gray-300 transition">
+          <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh System Stats
+        </button>
+      </div>
+
+      <!-- Admin KPI Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="adminKpiGrid">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Platform Revenue</div>
+          <div class="text-2xl font-bold text-green-700 mt-1" id="adminKpiRevenue">₹0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total Orders</div>
+          <div class="text-2xl font-bold text-blue-700 mt-1" id="adminKpiOrders">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Active Vendors</div>
+          <div class="text-2xl font-bold text-gray-800 mt-1" id="adminKpiVendors">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Registered Users</div>
+          <div class="text-2xl font-bold text-gray-900 mt-1" id="adminKpiUsers">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Live Catalog Items</div>
+          <div class="text-2xl font-bold text-gray-900 mt-1" id="adminKpiProducts">0</div>
+        </div>
+      </div>
+
+      <!-- Admin Sub-tabs -->
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-4">
+        <div class="flex items-center space-x-2 border-b border-gray-200 pb-3 mb-4">
+          <button onclick="switchAdminSubtab('users')" class="admin-subtab active px-3 py-1.5 rounded text-xs font-bold bg-blue-100 text-blue-800" data-subtab="users">
+            <i class="fa-solid fa-users mr-1"></i> User Roles & Access
+          </button>
+          <button onclick="switchAdminSubtab('categories')" class="admin-subtab px-3 py-1.5 rounded text-xs font-bold text-gray-600 hover:bg-gray-100" data-subtab="categories">
+            <i class="fa-solid fa-tags mr-1"></i> Category Taxonomy
+          </button>
+          <button onclick="switchAdminSubtab('orders')" class="admin-subtab px-3 py-1.5 rounded text-xs font-bold text-gray-600 hover:bg-gray-100" data-subtab="orders">
+            <i class="fa-solid fa-list-check mr-1"></i> All Orders Audit
+          </button>
+        </div>
+
+        <!-- Subtab 1: Users Table -->
+        <div id="admin-subtab-users" class="admin-view-sub">
+          <div class="mb-3 text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded p-2.5 flex items-center space-x-2">
+            <i class="fa-solid fa-lock text-purple-700"></i>
+            <span><strong>Role Governance Notice:</strong> Role assignments are strictly restricted to the <strong>System Owner (vkg)</strong> via the Owner Panel. Administrators have read-only visibility into roles.</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-gray-600">
+              <thead class="bg-gray-100 text-gray-700 uppercase font-semibold border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-2.5">User Name</th>
+                  <th class="px-4 py-2.5">Email</th>
+                  <th class="px-4 py-2.5">Role</th>
+                  <th class="px-4 py-2.5">Account Status</th>
+                  <th class="px-4 py-2.5">Joined Date</th>
+                  <th class="px-4 py-2.5 text-right">Role Governance</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody" class="divide-y divide-gray-200">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Subtab 2: Categories -->
+        <div id="admin-subtab-categories" class="admin-view-sub hidden space-y-4">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-gray-800 text-xs uppercase">Product Categories</h4>
+            <button onclick="openCategoryModal()" class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">
+              <i class="fa-solid fa-plus mr-1"></i> Add Category
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="adminCategoriesGrid">
+            <!-- Categories injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Subtab 3: All Orders Audit -->
+        <div id="admin-subtab-orders" class="admin-view-sub hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-gray-600">
+              <thead class="bg-gray-100 text-gray-700 uppercase font-semibold border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-2.5">Order Code</th>
+                  <th class="px-4 py-2.5">Customer</th>
+                  <th class="px-4 py-2.5">Items</th>
+                  <th class="px-4 py-2.5">Total (₹)</th>
+                  <th class="px-4 py-2.5">Payment</th>
+                  <th class="px-4 py-2.5">Status</th>
+                  <th class="px-4 py-2.5 text-right">Admin Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody" class="divide-y divide-gray-200">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: OWNER CONTROL PANEL (EXCLUSIVE TO VKG) -->
+    <section id="view-owner-panel" class="tab-view hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between bg-white p-4 rounded-lg border border-purple-200 shadow-sm gap-3">
+        <div>
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[11px] font-bold border border-purple-200 mb-1">
+            <i class="fa-solid fa-crown text-amber-500 mr-1"></i> Single-Owner Governance Mode
+          </div>
+          <h2 class="text-xl font-bold text-gray-900 flex items-center">
+            <i class="fa-solid fa-crown text-purple-700 mr-2"></i> System Owner Control Panel
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5">
+            Logged in as: <span class="font-bold text-purple-700">vkg</span> (Primary System Owner). Exclusive authority to toggle user roles (Customer, Vendor, Admin) across the platform.
+          </p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="loadOwnerData()" class="px-3 py-1.5 rounded bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-semibold border border-purple-200 transition">
+            <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Accounts
+          </button>
+        </div>
+      </div>
+
+      <!-- Notice Banner -->
+      <div class="bg-purple-50 border border-purple-200 rounded-lg p-3 text-xs text-purple-900 flex items-start space-x-2.5">
+        <i class="fa-solid fa-shield-halved text-purple-600 mt-0.5 text-sm"></i>
+        <div>
+          <span class="font-bold">Privilege Boundary:</span> Only the System Owner (<span class="font-mono font-semibold">vkg</span>) has authorization to change or toggle user roles via this panel. Platform Administrators, Merchants, and Customers have zero role modification privileges.
+        </div>
+      </div>
+
+      <!-- Owner KPI Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="ownerKpiGrid">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total Accounts</div>
+          <div class="text-2xl font-bold text-gray-900 mt-1" id="ownerKpiTotal">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Customers</div>
+          <div class="text-2xl font-bold text-emerald-700 mt-1" id="ownerKpiCustomers">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Vendors</div>
+          <div class="text-2xl font-bold text-blue-700 mt-1" id="ownerKpiVendors">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+          <div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Administrators</div>
+          <div class="text-2xl font-bold text-amber-700 mt-1" id="ownerKpiAdmins">0</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 border border-purple-200 bg-purple-50/50 shadow-sm">
+          <div class="text-[11px] font-semibold text-purple-800 uppercase tracking-wider">System Owner</div>
+          <div class="text-2xl font-bold text-purple-900 mt-1" id="ownerKpiOwner">1 (vkg)</div>
+        </div>
+      </div>
+
+      <!-- Owner User Management Table -->
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div>
+            <h4 class="font-bold text-gray-800 text-sm">User Role Governance</h4>
+            <p class="text-xs text-gray-500">Toggle any user's role directly using the role selector</p>
+          </div>
+          <div class="flex items-center space-x-2 w-full sm:w-auto">
+            <input
+              type="text"
+              id="ownerSearchInput"
+              oninput="filterOwnerTable()"
+              placeholder="Filter by name, email, or role..."
+              class="w-full sm:w-64 px-3 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:border-purple-600"
+            />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-gray-600">
+            <thead class="bg-gray-100 text-gray-700 uppercase font-semibold border-b border-gray-200">
+              <tr>
+                <th class="px-4 py-2.5">User Name</th>
+                <th class="px-4 py-2.5">Email</th>
+                <th class="px-4 py-2.5">Current Role</th>
+                <th class="px-4 py-2.5">Status</th>
+                <th class="px-4 py-2.5">Joined Date</th>
+                <th class="px-4 py-2.5 text-right">Role Toggle (Owner Action)</th>
+              </tr>
+            </thead>
+            <tbody id="ownerUsersTableBody" class="divide-y divide-gray-200">
+              <!-- Dynamically injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: INTERACTIVE API EXPLORER -->
+    <section id="view-api-explorer" class="tab-view hidden space-y-5">
+      <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-gray-200">
+          <div>
+            <h2 class="text-xl font-bold text-gray-900 flex items-center">
+              <i class="fa-solid fa-terminal text-blue-700 mr-2"></i> Actor-Wise Interactive API Explorer
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Execute live REST requests across all actor roles directly from the browser with active role authorization
+            </p>
+          </div>
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="font-semibold text-gray-600">Active Session:</span>
+            <span id="activeTokenDisplay" class="font-mono text-xs bg-gray-100 border border-gray-300 px-2 py-0.5 rounded text-gray-800">None (Guest)</span>
+          </div>
+        </div>
+
+        <!-- API Explorer Layout -->
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Endpoints Selection List -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex space-x-1 border-b border-gray-200 pb-2">
+              <button onclick="filterApiActor('all')" class="api-actor-btn active px-3 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-800" data-actor="all">All</button>
+              <button onclick="filterApiActor('customer')" class="api-actor-btn px-3 py-1 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100" data-actor="customer">Customer / User</button>
+              <button onclick="filterApiActor('vendor')" class="api-actor-btn px-3 py-1 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100" data-actor="vendor">Vendor</button>
+              <button onclick="filterApiActor('admin')" class="api-actor-btn px-3 py-1 rounded text-xs font-semibold text-gray-600 hover:bg-gray-100" data-actor="admin">Admin</button>
+            </div>
+
+            <div class="space-y-2 max-h-[520px] overflow-y-auto pr-1" id="apiEndpointList">
+              <!-- Endpoints list dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Right: Request Runner & Live JSON Response Viewer -->
+          <div class="lg:col-span-7 bg-slate-900 rounded-lg p-4 text-slate-100 flex flex-col border border-slate-800">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div class="flex items-center space-x-2">
+                <span id="runnerMethodBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-green-600 text-white">GET</span>
+                <span id="runnerEndpointPath" class="font-mono text-xs text-slate-200">/api/products</span>
+              </div>
+              <button onclick="executeApiRequest()" id="sendApiRequestBtn" class="px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i> Send Request
+              </button>
+            </div>
+
+            <!-- Parameters / Payload Editor -->
+            <div class="mt-3">
+              <div class="text-xs font-semibold text-slate-400 mb-1 flex items-center justify-between">
+                <span>Request Payload (JSON):</span>
+                <span class="text-[11px] text-slate-500" id="runnerAuthNote">Auth: Public</span>
+              </div>
+              <textarea
+                id="runnerRequestBody"
+                rows="5"
+                class="w-full bg-slate-950 border border-slate-800 rounded p-2.5 font-mono text-xs text-green-400 focus:outline-none focus:border-blue-500 resize-none"
+                placeholder="{}"
+              ></textarea>
+            </div>
+
+            <!-- Live Response View -->
+            <div class="mt-3 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1">
+                <span>Response Output:</span>
+                <div class="flex items-center space-x-3 text-[11px]">
+                  <span id="responseStatusBadge" class="font-mono text-slate-400">Status: -</span>
+                  <span id="responseTimeBadge" class="font-mono text-slate-500">Time: -</span>
+                </div>
+              </div>
+              <pre
+                id="runnerResponseBody"
+                class="flex-1 bg-slate-950 border border-slate-800 rounded p-2.5 font-mono text-xs text-slate-300 overflow-y-auto max-h-72 min-h-48"
+              >// Click "Send Request" to test this endpoint</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART & CHECKOUT SLIDE-OVER DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-black/40 transition-opacity" onclick="toggleCartDrawer(false)"></div>
+    <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+      <div class="pointer-events-auto w-screen max-w-md bg-white shadow-xl flex flex-col border-l border-gray-200">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-gray-50">
+          <h2 class="text-base font-bold text-gray-900 flex items-center">
+            <i class="fa-solid fa-bag-shopping text-blue-700 mr-2"></i> Shopping Bag
+          </h2>
+          <button onclick="toggleCartDrawer(false)" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-200">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <!-- Items Container -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-3" id="cartItemsContainer">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Checkout Footer -->
+        <div class="border-t border-gray-200 p-5 bg-gray-50 space-y-3">
+          <div class="space-y-1.5 text-xs text-gray-600">
+            <div class="flex justify-between">
+              <span>Subtotal</span>
+              <span id="cartSubtotal" class="font-semibold text-gray-900">₹0</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Estimated GST (18%)</span>
+              <span id="cartTax" class="font-semibold text-gray-900">₹0</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Shipping Fee</span>
+              <span id="cartShipping" class="font-semibold text-green-700">Free (Over ₹999)</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-gray-900 pt-2 border-t border-gray-200">
+              <span>Total Amount</span>
+              <span id="cartTotal" class="text-blue-700">₹0</span>
+            </div>
+          </div>
+
+          <!-- Quick Checkout Form -->
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="text-[11px] font-semibold text-gray-700">Shipping Delivery Address</label>
+              <input
+                type="text"
+                id="checkoutAddressInput"
+                placeholder="e.g. Sector 14, Gurugram, Haryana"
+                value="Sector 14, Urban Estate, Gurugram, Haryana"
+                class="w-full mt-1 px-3 py-1.5 text-xs bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600"
+              />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-gray-700">Payment Option</label>
+              <select id="checkoutPaymentMethod" class="w-full mt-1 px-3 py-1.5 text-xs bg-white border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600">
+                <option value="COD">Cash on Delivery (COD)</option>
+                <option value="UPI">Instant UPI (GooglePay / PhonePe / Paytm)</option>
+                <option value="Card">Credit / Debit Card</option>
+              </select>
+            </div>
+            <button onclick="handlePlaceOrder()" id="placeOrderBtn" class="w-full mt-2 py-2.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center">
+              <i class="fa-solid fa-lock mr-2 text-xs"></i> Place Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL / REVIEW MODAL -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-black/40 transition-opacity" onclick="closeProductDetailModal()"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-gray-200">
+        <div id="productDetailModalContent">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL (VENDOR/ADMIN) -->
+  <div id="productEditModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-black/40" onclick="closeProductModal()"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full p-5 border border-gray-200">
+        <div class="flex justify-between items-center pb-3 border-b border-gray-200">
+          <h3 class="text-base font-bold text-gray-900" id="productModalTitle">Add New Catalog Product</h3>
+          <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-600">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+        <form id="productForm" onsubmit="handleSaveProduct(event)" class="mt-4 space-y-3">
+          <input type="hidden" id="editProductId" />
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Product Title</label>
+            <input type="text" id="pTitle" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700">Price (₹)</label>
+              <input type="number" id="pPrice" required min="0" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700">Inventory Stock Quantity</label>
+              <input type="number" id="pStock" required min="0" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Category</label>
+            <select id="pCategory" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600">
+              <!-- Injected dynamically -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Image URL</label>
+            <input type="url" id="pImageUrl" placeholder="https://images.unsplash.com/..." class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Description</label>
+            <textarea id="pDescription" required rows="3" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-600"></textarea>
+          </div>
+          <div class="pt-2 flex justify-end space-x-2">
+            <button type="button" onclick="closeProductModal()" class="px-3.5 py-1.5 rounded text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-300">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 rounded text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CATEGORY MODAL (ADMIN) -->
+  <div id="categoryModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-black/40" onclick="closeCategoryModal()"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full p-5 border border-gray-200">
+        <h3 class="text-base font-bold text-gray-900 pb-3 border-b border-gray-200">Create New Category</h3>
+        <form onsubmit="handleCreateCategory(event)" class="mt-4 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Category Name</label>
+            <input type="text" id="catName" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:ring-1 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Description</label>
+            <textarea id="catDescription" rows="2" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:ring-1 focus:ring-blue-600"></textarea>
+          </div>
+          <div class="pt-2 flex justify-end space-x-2">
+            <button type="button" onclick="closeCategoryModal()" class="px-3.5 py-1.5 rounded text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-300">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 rounded text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white">Save Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (LOGIN / REGISTER) -->
+  <div id="authModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-black/40" onclick="closeAuthModal()"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full p-5 border border-gray-200">
+        <div class="flex border-b border-gray-200 mb-4">
+          <button onclick="switchAuthMode('login')" id="authTabLogin" class="flex-1 py-2 font-bold text-xs border-b-2 border-blue-600 text-blue-700 text-center">Login</button>
+          <button onclick="switchAuthMode('register')" id="authTabRegister" class="flex-1 py-2 font-bold text-xs text-gray-400 text-center">Register</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleAuthLogin(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Email Address</label>
+            <input type="email" id="loginEmail" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:ring-1 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Password</label>
+            <input type="password" id="loginPassword" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded focus:ring-1 focus:ring-blue-600" />
+          </div>
+          <button type="submit" class="w-full py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition mt-2">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" onsubmit="handleAuthRegister(event)" class="space-y-3 hidden">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Full Name</label>
+            <input type="text" id="regName" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Email Address</label>
+            <input type="email" id="regEmail" required class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Password</label>
+            <input type="password" id="regPassword" required minlength="6" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700">Account Type</label>
+            <select id="regRole" onchange="toggleRegStoreField(this.value)" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded">
+              <option value="customer">Customer / Buyer</option>
+              <option value="vendor">Vendor / Seller</option>
+            </select>
+          </div>
+          <div id="regStoreField" class="hidden">
+            <label class="block text-xs font-semibold text-gray-700">Store / Brand Name</label>
+            <input type="text" id="regStoreName" class="w-full mt-1 px-3 py-1.5 text-xs bg-gray-50 border border-gray-300 rounded" />
+          </div>
+          <button type="submit" class="w-full py-2 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition mt-2">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+  <!-- Footer (Classic Academic / Project Footer) -->
+  <footer class="bg-white border-t border-gray-200 mt-auto py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-3">
+      <div class="flex items-center space-x-2">
+        <span class="font-bold text-gray-800">ShopSphere</span>
+        <span>—</span>
+        <span>Web Development 3 Capstone Project</span>
+      </div>
+      <div>
+        <span>Student: <strong class="text-gray-800">Vibhash Kumar Giri</strong> (Roll No: 2501010069) • Node.js | Express | MongoDB | MVC</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

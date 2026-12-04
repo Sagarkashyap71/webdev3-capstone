@@ -1,0 +1,67 @@
+/* Classic Web Application Stylesheet - Web Dev 3 Capstone */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+code, pre, .font-mono {
+  font-family: Consolas, Monaco, "Courier New", monospace;
+}
+
+/* Classic active states */
+.nav-btn.active {
+  background-color: #e0e7ff;
+  color: #1d4ed8;
+  font-weight: 600;
+  border-bottom: 2px solid #2563eb;
+}
+
+.category-pill.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* Clean standard scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Toast alert notification */
+.toast {
+  transition: all 0.25s ease-in-out;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Classic table styling */
+table th {
+  letter-spacing: 0.025em;
+}
